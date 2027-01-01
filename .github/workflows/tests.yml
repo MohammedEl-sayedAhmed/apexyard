@@ -101,7 +101,7 @@ jobs:
       # neither the framework's tags nor its history.
       - name: Fetch the framework's history (forks only)
         if: github.repository != 'me2resh/apexyard'
-        run: git fetch --quiet https://github.com/me2resh/apexyard.git main 'refs/tags/*:refs/tags/*'
+        run: git fetch --quiet https://github.com/me2resh/apexyard.git main dev 'refs/tags/*:refs/tags/*'
 
       - name: Install jq (used by the hooks + their tests)
         if: runner.os == 'Linux'
