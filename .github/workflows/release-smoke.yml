@@ -15,10 +15,12 @@ permissions:
   contents: read
 jobs:
   smoke:
+    # Fork change: only the framework's own repository publishes releases.
     if: >-
+      github.repository == 'me2resh/apexyard' && (
       github.event_name == 'workflow_dispatch' ||
       github.base_ref == 'main' ||
-      contains(github.event.pull_request.labels.*.name, 'release-smoke')
+      contains(github.event.pull_request.labels.*.name, 'release-smoke'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
