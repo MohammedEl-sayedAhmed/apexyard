@@ -97,6 +97,12 @@ jobs:
           ref: ${{ github.event_name == 'schedule' && 'dev' || github.sha }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # Fork change: some tests compare with older releases, and a fork has
+      # neither the framework's tags nor its history.
+      - name: Fetch the framework's history (forks only)
+        if: github.repository != 'me2resh/apexyard'
+        run: git fetch --quiet https://github.com/me2resh/apexyard.git main 'refs/tags/*:refs/tags/*'
+
       - name: Install jq (used by the hooks + their tests)
         if: runner.os == 'Linux'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq jq

@@ -22,6 +22,8 @@ onboarding.yaml
 # docs. This public fork must never track them.
 apexyard.projects.yaml
 /projects/
+# Which release this clone was last updated to. A local-copy test needs it ignored.
+.claude/framework-version
 
 # ApexYard per-project config written by /onboard. Contains deploy URLs and
 # sensitive-topic notes that should not leak to git — keep it local.
